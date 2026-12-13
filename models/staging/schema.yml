@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_cafe_sales
+    description: "Cleaned, typed, de-duplicated POS transactions (one row per transaction_id)."
+    columns:
+      - name: transaction_id
+        description: "Natural key from the POS."
+        data_tests:
+          - unique
+          - not_null
+      - name: payment_method
+        data_tests:
+          - accepted_values:
+              values: ['Credit Card', 'Cash', 'Digital Wallet']
+      - name: location
+        data_tests:
+          - accepted_values:
+              values: ['In-store', 'Takeaway']
+      - name: item
+        data_tests:
+          - accepted_values:
+              values: ['Coffee', 'Tea', 'Juice', 'Smoothie', 'Cake', 'Cookie', 'Salad', 'Sandwich']

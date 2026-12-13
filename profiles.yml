@@ -1,0 +1,19 @@
+# Default target = dev (local DuckDB file). Use `--target snowflake` for Snowflake.
+coffee_shop_elt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: coffee_shop.duckdb
+      threads: 1
+
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not_set') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not_set') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'not_set') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COFFEE_WH') }}"
+      database: COFFEE_SHOP
+      schema: PUBLIC
+      threads: 4

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_coffee_sales
+    description: Cleaned, typed, de-duplicated POS transactions (one row per transaction_id).
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: transaction_date
+        tests: [not_null]
+      - name: transaction_qty
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 1}
+      - name: unit_price
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0, inclusive: false}
+      - name: revenue
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+      - name: store_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]

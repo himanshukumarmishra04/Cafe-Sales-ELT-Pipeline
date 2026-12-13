@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw POS export, loaded as-is (every column is text). Never edited."
+    schema: raw
+    tables:
+      - name: cafe_sales
+        description: "One row per exported POS line, including duplicates and ERROR/UNKNOWN/blank values."
+        columns:
+          - name: transaction_id
+            description: "Unique identifier for each transaction"
+            tests:
+              - not_null

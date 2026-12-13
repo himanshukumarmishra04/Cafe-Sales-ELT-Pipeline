@@ -1,0 +1,8 @@
+sort_order,metric,row_count
+1,Raw rows loaded,10150
+2,Duplicate or ID-less rows removed,150
+3,Unique transactions in staging,10000
+4,Excluded: missing or invalid date,309
+5,Excluded: revenue unrecoverable,60
+6,Rows in fct_sales,9631
+7,Rows with a recovered value (qty x price = total),1326

@@ -1,0 +1,5 @@
+payment_method_key,payment_method_name
+1,Cash
+2,Credit Card
+3,Digital Wallet
+4,Unknown

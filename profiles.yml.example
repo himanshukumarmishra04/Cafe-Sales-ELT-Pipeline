@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml and fill in. Never commit real credentials.
+coffee_shop:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <orgname-accountname>
+      user: <user>
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DBT_ROLE
+      database: COFFEE_DB
+      warehouse: COFFEE_WH
+      schema: DBT_DEV
+      threads: 4

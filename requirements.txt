@@ -1,0 +1,9 @@
+dbt-duckdb>=1.8,<2.0
+pandas
+numpy
+matplotlib
+# Only needed for the no-dbt fallback runner:
+jinja2
+pyyaml
+# Only needed if you run against Snowflake:
+# dbt-snowflake>=1.8,<2.0
